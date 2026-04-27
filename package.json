@@ -1,0 +1,18 @@
+{
+  "name": "dd-splunk-lab",
+  "version": "2.0.0",
+  "description": "Lab: forward Datadog Cloud SIEM signals (critical/high) to Splunk HEC — polling vs workflow",
+  "scripts": {
+    "hec": "node src/mock-hec.js",
+    "poller": "node src/poller.js",
+    "simulator": "node src/workflow-simulator.js",
+    "test": "node src/test.js"
+  },
+  "dependencies": {
+    "@datadog/datadog-api-client": "^1.28.0",
+    "axios": "^1.7.0",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0"
+  }
+}

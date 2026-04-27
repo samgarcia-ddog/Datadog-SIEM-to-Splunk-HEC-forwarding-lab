@@ -1,0 +1,215 @@
+# ============================================================
+# Datadog Cloud SIEM → Splunk HEC — Senales Recibidas
+# Fecha de prueba: 2026-04-27
+# Metodo: Opcion B — Datadog Workflow Automation
+# ============================================================
+
+# Este archivo contiene las senales de seguridad (severity: critical
+# y high) que fueron reenviadas automaticamente desde Datadog Cloud
+# SIEM hacia Splunk HEC mediante un Workflow de Datadog.
+# 
+# Flujo validado:
+#   Log CloudTrail → Cloud SIEM (deteccion) → Notification Rule
+#   → Workflow Automation → HTTP POST → Splunk HEC
+
+# Total de senales recibidas: 4
+# ============================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SENAL #1
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Recibida en HEC:   2026-04-27T23:45:50.106Z
+  Timestamp evento:  2026-04-27T23:45:49.000Z
+  Signal ID:         AQAAAZ3RVYMmtJUGwgAAAABBWjNSVllNbUFBQzBkYXd4OUtXSlhBQUE
+  Severidad:         CRITICAL
+  Source:            datadog:cloud-siem
+  Sourcetype:        datadog:security:signal
+  Host:              datadog
+
+  Fuente de log:     cloudtrail
+  MITRE Tacticas:    credential-abuse
+  MITRE Tecnicas:    N/A
+
+  URL en Datadog:    https://app.datadoghq.com/security?event=AQAAAZ3RVYMmtJUGwgAAAABBWjNSVllNbUFBQzBkYXd4OUtXSlhBQUE
+
+  Descripcion:
+  La Access Key AKIAIOSFODNN7EXAMPLE (previamente detectada como expuesta) fue utilizada en CloudTrail. Acción: ["ModifySnapshotAttribute","ModifyImageAttribute"]. Esta clave debe ser desactivada. @security-team
+
+  Tags:
+    - lab:true
+    - source:cloudtrail
+    - tactic:credential-abuse
+    - scenario:3
+    - region:us-east-1
+    - account_id:123456789012
+    - datadog.submission_auth:api_key
+    - env:production
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SENAL #2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Recibida en HEC:   2026-04-27T23:46:00.048Z
+  Timestamp evento:  2026-04-27T23:45:59.000Z
+  Signal ID:         AQAAAZ3RVYMm4t-P9AAAAABBWjNSVllNbUFBRF9qQ1JuX245Z1hRQUE
+  Severidad:         HIGH
+  Source:            datadog:cloud-siem
+  Sourcetype:        datadog:security:signal
+  Host:              datadog
+
+  Fuente de log:     cloudtrail
+  MITRE Tacticas:    ta0010-exfiltration
+  MITRE Tecnicas:    t1537-transfer-data-to-cloud-account
+
+  URL en Datadog:    https://app.datadoghq.com/security?event=AQAAAZ3RVYMm4t-P9AAAAABBWjNSVllNbUFBRF9qQ1JuX245Z1hRQUE
+
+  Descripcion:
+  ## Goal
+  Detect a user attempting to exfiltrate an Amazon EC2 AMI Snapshot.
+  
+  ## Strategy
+  This rule lets you monitor the [ModifyImageAttribute][1] CloudTrail API calls to detect when an Amazon EC2 AMI snapshot is made public or shared with an AWS account.
+  
+  This rule also inspects:
+   * `@requestParameters.launchPermission.add.items.group` array to determine if the string `all` is contained. This is the indicator which means the RDS snapshot is made public.
+   * `@requestParameters.launchPermission.add.items.userId` array to determine if the string `*` is contained. This is the indicator which means the RDS snapshot was shared with a new or unknown AWS account.
+  
+  ## Triage and response
+  1. Confirm if the user: `arn:aws:iam::123456789012:user/suspicious-actor` intended to make ...
+
+  Tags:
+    - iaas:aws
+    - scope:amazon-ec2
+    - tactic:ta0010-exfiltration
+    - source:cloudtrail
+    - technique:t1537-transfer-data-to-cloud-account
+    - mitre_platform:iaas
+    - security:attack
+    - mitre_platform:cloud
+    - region:us-east-1
+    - account_id:123456789012
+    - datadog.submission_auth:api_key
+    - env:production
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SENAL #3
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Recibida en HEC:   2026-04-27T23:46:00.114Z
+  Timestamp evento:  2026-04-27T23:45:59.000Z
+  Signal ID:         AQAAAZ3RVYMm7GQcrgAAAABBWjNSVllNbUFBRFJJelNuQ3Byemd3QUE
+  Severidad:         HIGH
+  Source:            datadog:cloud-siem
+  Sourcetype:        datadog:security:signal
+  Host:              datadog
+
+  Fuente de log:     cloudtrail
+  MITRE Tacticas:    ta0009-collection
+  MITRE Tecnicas:    t1530-data-from-cloud-storage
+
+  URL en Datadog:    https://app.datadoghq.com/security?event=AQAAAZ3RVYMm7GQcrgAAAABBWjNSVllNbUFBRFJJelNuQ3Byemd3QUE
+
+  Descripcion:
+  ## Goal
+  Detect when an AMI is made public.
+  
+  ## Strategy
+  This rule lets you monitor these CloudTrail API calls to detect if an AMI is made public.
+  
+  * [ModifyImageAttribute][1]
+  
+  This rule inspects the `@requestParameters.launchPermission.add.items.group` array to determine if the string `all` is contained. This is the indicator which means the image is made public.
+  
+  ## Triage and response
+  1. Determine if the AMI (`@requestParameters.imageId`) should be made public using CloudTrail logs.
+  2. Investigate the following ARN (`arn:aws:iam::123456789012:user/suspicious-actor`) that made the AMI public.
+  3. Contact the user to see if they intended to make the image public.
+  4. If the user did not make the API call:
+      * Rotate the credentials.
+      * Investigate if the ...
+
+  Tags:
+    - security:compliance
+    - scope:ec2
+    - iaas:aws
+    - tactic:ta0009-collection
+    - source:cloudtrail
+    - technique:t1530-data-from-cloud-storage
+    - mitre_platform:iaas
+    - security:attack
+    - mitre_platform:cloud
+    - datadog.submission_auth:api_key
+    - region:us-east-1
+    - account_id:123456789012
+    - env:production
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SENAL #4
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Recibida en HEC:   2026-04-27T23:46:00.116Z
+  Timestamp evento:  2026-04-27T23:45:59.000Z
+  Signal ID:         AQAAAZ3RVYMmmb7RkAAAAABBWjNSVllNbUFBQTl5bTlDUi0wYzhnQUE
+  Severidad:         HIGH
+  Source:            datadog:cloud-siem
+  Sourcetype:        datadog:security:signal
+  Host:              datadog
+
+  Fuente de log:     cloudtrail
+  MITRE Tacticas:    ta0009-collection
+  MITRE Tecnicas:    t1530-data-from-cloud-storage
+
+  URL en Datadog:    https://app.datadoghq.com/security?event=AQAAAZ3RVYMmmb7RkAAAAABBWjNSVllNbUFBQTl5bTlDUi0wYzhnQUE
+
+  Descripcion:
+  ## Goal
+  Detect when an EBS snapshot is made public.
+  
+  ## Strategy
+  This rule lets you monitor these CloudTrail API calls to detect when an EBS snapshot is made public:
+  
+  * [ModifySnapshotAttribute][1]
+  
+  This rule inspects the `@requestParameters.createVolumePermission.add.items.group` array to determine if the string `all` is contained. This is the indicator which means the EBS snapshot is made public.
+  
+  ## Triage and response
+  1. Determine if the EBS snapshot should be made public.
+  2. Determine which user, `arn:aws:iam::123456789012:user/suspicious-actor`, in your organization made the EBS snapshot public.
+  3. Contact the user to see if they intended to make the EBS snapshot public.
+  4. If the user did not make the API call:
+      * Rotate the credentials.
+      * Inve...
+
+  Tags:
+    - security:compliance
+    - scope:ec2
+    - iaas:aws
+    - tactic:ta0009-collection
+    - source:cloudtrail
+    - technique:t1530-data-from-cloud-storage
+    - mitre_platform:iaas
+    - security:attack
+    - mitre_platform:cloud
+    - datadog.submission_auth:api_key
+    - region:us-east-1
+    - account_id:123456789012
+    - env:production
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESUMEN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Total senales recibidas:    4
+  Severidad CRITICAL:         1
+  Severidad HIGH:             3
+  Source comun:               datadog:cloud-siem
+  Sourcetype comun:           datadog:security:signal
+
+  Todas las senales fueron recibidas correctamente por el
+  endpoint HEC con autenticacion Splunk valida.
+
+  Conclusion: La integracion Datadog Cloud SIEM → Splunk HEC
+  via Workflow Automation (Opcion B) funciona correctamente
+  para senales de severidad critical y high.
+

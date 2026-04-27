@@ -1,0 +1,82 @@
+{
+  "data": [
+    {
+      "id": "signal-crit-001",
+      "type": "signal",
+      "attributes": {
+        "message": "Impossible Travel: admin@corp.io logged in from US and RU within 5 minutes\nSource IP changed from 203.0.113.5 to 198.51.100.22",
+        "timestamp": "2026-04-27T10:30:00.000Z",
+        "tags": [
+          "security:attack",
+          "env:production",
+          "team:security",
+          "source:cloudtrail",
+          "technique:T1078"
+        ],
+        "custom": {
+          "severity": "critical",
+          "workflow": {
+            "rule": {
+              "id": "rule-abc-001",
+              "name": "Impossible Travel Activity"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "signal-high-002",
+      "type": "signal",
+      "attributes": {
+        "message": "Brute force login attempts on AWS console — 47 failed attempts in 3 minutes\nUser: deploy-bot@corp.io",
+        "timestamp": "2026-04-27T10:32:15.000Z",
+        "tags": [
+          "security:attack",
+          "env:production",
+          "team:platform",
+          "source:cloudtrail",
+          "technique:T1110"
+        ],
+        "custom": {
+          "severity": "high",
+          "workflow": {
+            "rule": {
+              "id": "rule-abc-002",
+              "name": "AWS Console Brute Force"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "signal-crit-003",
+      "type": "signal",
+      "attributes": {
+        "message": "Root API key used from unknown IP address\nKey: AKIA...3XQF, IP: 45.33.32.156",
+        "timestamp": "2026-04-27T10:35:42.000Z",
+        "tags": [
+          "security:attack",
+          "env:production",
+          "team:security",
+          "source:cloudtrail",
+          "technique:T1078.004"
+        ],
+        "custom": {
+          "severity": "critical",
+          "workflow": {
+            "rule": {
+              "id": "rule-abc-003",
+              "name": "Root Account API Activity"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "meta": {
+    "page": {
+      "after": ""
+    }
+  },
+  "links": {}
+}
