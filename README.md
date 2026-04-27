@@ -270,6 +270,11 @@ dd-splunk-lab/
     test.js                — test harness (offline)
   fixtures/
     sample-signals.json    — 3 senales de ejemplo (schema real de la API v2)
+  evidencia/
+    01-senales-cloud-siem.png
+    02-workflow-datadog.png
+    03-ejecuciones-workflow.png
+  resultados-senales-siem-a-splunk.txt  — senales reales recibidas en HEC
   .env.example
   .gitignore
   package.json
@@ -306,6 +311,32 @@ Poller       Workflow HTTP Action              │
 | Deduplicacion | Incorporada via cursor en `.state.json` | Depende del dedup del trigger |
 | Dependencias | SDK de Datadog + cron | ngrok/tunel + Workflow Automation |
 | Complejidad | Cron job simple | Mas pasos de configuracion |
+
+## Evidencia — Prueba con senales reales (2026-04-27)
+
+Se generaron logs de CloudTrail simulando actividad maliciosa (AMI hecha publica, EBS snapshot publico, uso de access key expuesta). Cloud SIEM detecto 4 senales (1 critical + 3 high) y el Workflow las reenvio automaticamente al mock HEC.
+
+### Senales detectadas en Cloud SIEM
+
+4 senales generadas: 1 CRITICAL (clave expuesta) y 3 HIGH (AMI publica, exfiltracion AMI, EBS snapshot publico).
+
+![Senales en Cloud SIEM](evidencia/01-senales-cloud-siem.png)
+
+### Workflow de Datadog
+
+Flujo automatico: trigger de seguridad → transformacion JS → POST HTTP al HEC de Splunk.
+
+![Workflow en Datadog](evidencia/02-workflow-datadog.png)
+
+### Ejecuciones del Workflow
+
+4 ejecuciones exitosas (verde) correspondientes a cada senal detectada. Se observa el payload de la senal CRITICAL en el panel Source.
+
+![Ejecuciones del Workflow](evidencia/03-ejecuciones-workflow.png)
+
+### Resultado
+
+Los 4 eventos fueron recibidos por el mock HEC con el formato correcto (`source: datadog:cloud-siem`, `sourcetype: datadog:security:signal`). Ver detalle completo en [`resultados-senales-siem-a-splunk.txt`](resultados-senales-siem-a-splunk.txt).
 
 ## Troubleshooting
 
