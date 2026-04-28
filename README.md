@@ -334,6 +334,12 @@ Flujo automatico: trigger de seguridad → transformacion JS → POST HTTP al HE
 
 ![Ejecuciones del Workflow](evidencia/03-ejecuciones-workflow.png)
 
+### Notification Rule
+
+Regla configurada para disparar el Workflow automaticamente cuando Cloud SIEM genera una senal de tipo Log Detection con severidad HIGH o CRITICAL. En el panel derecho se ven las 4 senales que hicieron match.
+
+![Notification Rule](evidencia/04-notification-rule.png)
+
 ### Resultado
 
 Los 4 eventos fueron recibidos por el mock HEC con el formato correcto (`source: datadog:cloud-siem`, `sourcetype: datadog:security:signal`). Ver detalle completo en [`resultados-senales-siem-a-splunk.txt`](resultados-senales-siem-a-splunk.txt).
